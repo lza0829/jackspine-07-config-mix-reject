@@ -1,6 +1,7 @@
 from app.db import 连接
-from app.modules import 插脊枚举
+from app.modules import 插脊枚举, 配置混绑拒
 
+# 配置混绑拒已实配绑定表/拒证/核证，不再算空桩。
 STUBS = [
     "同口再插拒",
     "半截枚举回滚",
@@ -8,7 +9,6 @@ STUBS = [
     "跨口串绑禁",
     "占位释同票",
     "类码冲突闸",
-    "配置混绑拒",
     "占位超时作废",
     "接口迁树闸",
     "枚举冻结写",

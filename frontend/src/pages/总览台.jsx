@@ -37,6 +37,9 @@ export default function 总览台() {
         <button type="button" onClick={() => run(() => post("/api/演示插棒", { 口号: "口甲" }), "已插棒")}>
           演示插棒
         </button>
+        <button className="次" type="button" onClick={() => run(() => post("/api/配置/演示故事"), "已跑配置故事")}>
+          配置混绑故事
+        </button>
         <button className="次" type="button" onClick={() => load().catch((e) => setErr(String(e.message || e)))}>
           刷新
         </button>

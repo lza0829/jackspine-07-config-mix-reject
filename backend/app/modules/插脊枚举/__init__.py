@@ -71,11 +71,26 @@ CREATE TABLE IF NOT EXISTS 热拔账 (
 );
 """
     )
+    from app.modules.配置混绑拒 import 初始化 as _配置初始化
+
+    _配置初始化(c)
 
 
 def 演示清台(c) -> dict:
     初始化(c)
-    for t in ("热拔账", "接口占位", "描述符本", "枚举树", "插拔流水", "宿主口册"):
+    for t in (
+        "配置绑定流水",
+        "配置拒证",
+        "配置写水位",
+        "配置绑定",
+        "配置册",
+        "热拔账",
+        "接口占位",
+        "描述符本",
+        "枚举树",
+        "插拔流水",
+        "宿主口册",
+    ):
         c.execute(f"DELETE FROM {t}")
     ts = 现在()
     ports = [
@@ -168,6 +183,13 @@ def 插(
 
 
 def 钉占位(c, 结点号: str, 接口序: int = 0, 幂等键: str = "") -> dict:
+    from app.窗 import 同窗锁
+
+    with 同窗锁:
+        return _钉占位内(c, 结点号, 接口序, 幂等键)
+
+
+def _钉占位内(c, 结点号: str, 接口序: int = 0, 幂等键: str = "") -> dict:
     node = c.execute("SELECT * FROM 枚举树 WHERE 结点号=?", (结点号,)).fetchone()
     if not node:
         raise 脊异常("结点不存在")
@@ -273,6 +295,27 @@ def 拔(c, 口号: str) -> dict:
     return {"流水号": 流水号, "口号": 口号, "态": "空"}
 
 
+def _配置核行(c, 口号: str | None = None) -> list[dict]:
+    """枚口核并出的配置有效否，只读绑定表。"""
+    try:
+        from app.modules.配置混绑拒 import 核证
+    except Exception:  # pragma: no cover - 模块不可用时不出配置行
+        return []
+    核 = 核证(c, 口号)
+    return [
+        {
+            "口号": r["口号"],
+            "配置号": r["配置号"],
+            "结点号": r["结点号"],
+            "树根号": r["树根号"],
+            "有效否": r["有效否"],
+            "核对点": r["核对点"],
+            "核对": r["核对"],
+        }
+        for r in 核["行"]
+    ]
+
+
 def 枚口核(c, 口号: str | None = None) -> dict:
     if 口号:
         ports = [dict(_口(c, 口号))]
@@ -317,4 +360,4 @@ def 枚口核(c, 口号: str | None = None) -> dict:
                 "核对": "过" if 过 else "破",
             }
         )
-    return {"全过": 全过, "行": 行}
+    return {"全过": 全过, "行": 行, "配置行": _配置核行(c, 口号)}
